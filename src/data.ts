@@ -1,5 +1,7 @@
 /** The house laundry rules. Edit this file to change an instruction; user-facing text stays in Italian. */
 
+import type {LoadIconName} from './icons.tsx';
+
 export type Item = {
   name: string;
   note?: string;
@@ -12,7 +14,7 @@ export type Choice = {value: number; note?: string};
 export type Load = {
   id: string;
   name: string;
-  icon: 'bed' | 'shirt' | 'moon' | 'wind' | 'rug' | 'shoes' | 'paw';
+  icon: LoadIconName;
   /** True when the listed garments must not be washed together. */
   oneAtATime?: boolean;
   garments: string[];
@@ -56,7 +58,7 @@ export const LOADS: Load[] = [
   {
     id: 'linens',
     name: 'Biancheria e divise',
-    icon: 'bed',
+    icon: 'linens',
     garments: ['Lenzuola', 'Asciugamani', 'Intimo', 'Divisa pea', 'Canovacci'],
     colors: 'Solo chiari e bianchi',
     drumItems: [],
@@ -68,7 +70,7 @@ export const LOADS: Load[] = [
   {
     id: 'mixed',
     name: 'Vestiti misti',
-    icon: 'shirt',
+    icon: 'mixed',
     garments: [
       'Pantaloni',
       'Calzini',
@@ -87,7 +89,7 @@ export const LOADS: Load[] = [
   {
     id: 'darks',
     name: 'Vestiti scuri',
-    icon: 'moon',
+    icon: 'darks',
     garments: [
       'Pantaloni',
       'Calzini',
@@ -110,7 +112,7 @@ export const LOADS: Load[] = [
   {
     id: 'refresh',
     name: 'Vestiti da rinfrescare',
-    icon: 'wind',
+    icon: 'refresh',
     oneAtATime: true,
     garments: ['T-shirt', 'Jeans'],
     colors: 'Dividi per tono: scuri e rossi, oppure chiari e tenui',
@@ -123,7 +125,7 @@ export const LOADS: Load[] = [
   {
     id: 'rugs',
     name: 'Tappeti e mocio',
-    icon: 'rug',
+    icon: 'rugs',
     garments: ['Tappeti', 'Mocio'],
     drumItems: [],
     products: [LITTLE_DETERGENT],
@@ -152,7 +154,7 @@ export const LOADS: Load[] = [
   {
     id: 'dog-bed',
     name: 'Cuccia del cane',
-    icon: 'paw',
+    icon: 'dogBed',
     garments: ['Cuccia del cane'],
     drumItems: [],
     products: [LITTLE_DETERGENT, {name: 'Disinfettante', note: 'Nella vaschetta'}, SOFTENER],

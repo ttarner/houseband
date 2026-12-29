@@ -4,20 +4,11 @@
  */
 
 import {useState, type ReactNode} from 'react';
-import {BedDouble, Footprints, Grid2x2, Moon, PawPrint, Shirt, Sun, TriangleAlert, Wind} from 'lucide-react';
+import {Moon, Sun, TriangleAlert} from 'lucide-react';
 import {LOADS, type Choice, type Item} from './data.ts';
+import {LoadIcon} from './icons.tsx';
 
 const STORAGE_KEY = 'laundry_load';
-
-const ICONS = {
-  bed: BedDouble,
-  shirt: Shirt,
-  moon: Moon,
-  wind: Wind,
-  rug: Grid2x2,
-  shoes: Footprints,
-  paw: PawPrint,
-};
 
 function readSavedLoad() {
   try {
@@ -48,15 +39,12 @@ export default function App() {
       </header>
 
       <nav className="loads" aria-label="Tipo di lavaggio">
-        {LOADS.map((l) => {
-          const Icon = ICONS[l.icon];
-          return (
-            <button key={l.id} aria-pressed={l.id === load.id} onClick={() => chooseLoad(l.id)}>
-              <Icon aria-hidden />
-              {l.name}
-            </button>
-          );
-        })}
+        {LOADS.map((l) => (
+          <button key={l.id} aria-pressed={l.id === load.id} onClick={() => chooseLoad(l.id)}>
+            <LoadIcon name={l.icon} />
+            {l.name}
+          </button>
+        ))}
       </nav>
 
       <main aria-live="polite">
